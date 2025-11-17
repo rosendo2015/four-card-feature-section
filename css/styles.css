@@ -1,0 +1,164 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /*Primary*/
+  --red: #ea5353;
+  --cyan: #45d3d3;
+  --orange: #fcaf4a;
+  --blue: #549ef2;
+
+  /* Neutral*/
+  --grey-500: #4c4e61;
+  --grey-400: #697077;
+  --white: #ffffff;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-inline: auto;
+
+  width: 100%;
+  max-width: 23.4375rem;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--white);
+  padding-inline: 2rem;
+}
+
+header {
+  color: var(--grey-500);
+
+  h2 {
+    font-weight: 200;
+    font-size: 1.5rem;
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 14.5px;
+  }
+}
+
+.card {
+  width: 300px;
+  background-color: var(--white);
+  border-radius: 5px;
+  padding: 1.5625rem;
+  margin-block: 2rem;
+  box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.2);
+
+  img {
+    width: 3rem;
+    display: block;
+    margin-left: auto;
+    margin-top: 2rem;
+  }
+
+  h3 {
+    color: var(--grey-400);
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--grey-400);
+  }
+
+  &.supervisor {
+    border-top: 4px solid var(--cyan);
+  }
+
+  &.builder {
+    border-top: 4px solid var(--red);
+  }
+
+  &.karma {
+    border-top: 4px solid var(--orange);
+  }
+
+  &.calculator {
+    border-top: 4px solid var(--blue);
+  }
+}
+
+.attribution {
+  font-size: 11px;
+  text-align: center;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+@media (width >=768px) {
+  body {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    margin-block: 3rem;
+    display: grid;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    justify-content: center;
+    align-items: center;
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      width: 100%;
+      grid-area: header;
+      text-align: center;
+
+      p {
+        text-align: center;
+        width: 31rem;
+      }
+    }
+
+    main {
+      width: 100%;
+      display: grid;
+      grid-template-areas: "card1 card2 card3";
+    }
+
+    .card {
+      max-width: 350px;
+    }
+
+    .card1 {
+      width: 350px;
+      grid-area: card1;
+      margin-top: 140px;
+    }
+
+    .card2 {
+      width: 350px;
+      grid-area: card2;
+    }
+
+    .card3 {
+      width: 350px;
+      grid-area: card3;
+      margin-top: 140px;
+    }
+
+    footer {
+      grid-area: footer;
+    }
+  }
+}
